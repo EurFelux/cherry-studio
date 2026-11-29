@@ -199,6 +199,14 @@ describe('PageSidePanel', () => {
       render(<PageSidePanel open={true} onClose={vi.fn()} closeLabel="Dismiss" />)
       expect(screen.getByRole('button', { name: 'Dismiss' })).toBeInTheDocument()
     })
+
+    it('does not pin the body content to the viewport height', () => {
+      render(<PageSidePanel open={true} onClose={vi.fn()} />)
+      // Regression #25777: an h-full content box stays viewport-tall while children overflow it,
+      // so its bottom padding drops out of the scroll extent.
+      const content = document.querySelector('[data-slot="page-side-panel-body"] > [data-slot="scroll-area-content"]')
+      expect(content).not.toHaveClass('h-full')
+    })
   })
 
   describe('placement', () => {
